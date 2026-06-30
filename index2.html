@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Creative Portfolio</title>
+    <style>
+        
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-primary: #818cf8; 
+            --accent-secondary: #34d399; 
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        
+        .portfolio-container {
+            width: 100%;
+            max-width: 950px;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            display: grid;
+            grid-template-columns: 320px 1fr;
+        }
+
+        
+        .sidebar {
+            background: rgba(255, 255, 255, 0.01);
+            border-right: 1px solid var(--glass-border);
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .avatar-container {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--accent-primary), var(--accent-secondary));
+            padding: 4px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 20px rgba(129, 140, 248, 0.2);
+        }
+
+        .avatar-placeholder {
+            width: 100%;
+            height: 100%;
+            background: #1e293b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--accent-primary);
+        }
+
+        .sidebar h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .sidebar .tagline {
+            font-size: 0.9rem;
+            color: var(--accent-primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .bio-meta {
+            width: 100%;
+            border-top: 1px solid var(--glass-border);
+            padding-top: 20px;
+            margin-top: 10px;
+            text-align: left;
+        }
+
+        .meta-item {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .meta-item strong {
+            color: var(--text-primary);
+        }
+
+        
+        .main-content {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 6px;
+            border-radius: 14px;
+            margin-bottom: 35px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .tab-btn.active {
+            color: #0f172a;
+            background: var(--text-primary);
+            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+        }
+
+        
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .panel-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, var(--text-primary), var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        
+        p.intro-text {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .timeline-card {
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px solid var(--glass-border);
+            transition: var(--transition-smooth);
+        }
+
+        .timeline-card:hover {
+            border-left-color: var(--accent-primary);
+        }
+
+        .timeline-card::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #1e293b;
+            border: 2px solid var(--glass-border);
+            transition: var(--transition-smooth);
+        }
+
+        .timeline-card:hover::before {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 10px var(--accent-primary);
+        }
+
+        .time-period {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .job-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .company-name {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .skill-category-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .skill-tag:hover {
+            background: rgba(129, 140, 248, 0.1);
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+
+        
+        @media (max-width: 850px) {
+            .portfolio-container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid var(--glass-border);
+                padding: 30px;
+            }
+            .main-content {
+                padding: 30px 20px;
+            }
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portfolio-container">
+        
+        
+        <aside class="sidebar">
+            <div class="avatar-container">
+                <div class="avatar-placeholder"></div>
+            </div>
+            <h2>MUHAMMAD SHAFWAN GHASSAN ALHAKIM</h2>
+            <div class="tagline">Operator</div>
+            
+            <div class="bio-meta">
+                <div class="meta-item"> <span><strong>Lokasi:</strong> Bandung, Indonesia</span></div>
+                <div class="meta-item"> <span><strong>Email:</strong> shafwan300@gmail.com</span></div>
+                <div class="meta-item"> <span><strong>Status:</strong> Mahasiswa</span></div>
+                <div class="meta-item"> <span><strong>Github:</strong> GHASSAN</span></div>
+            </div>
+        </aside>
+
+        
+        <main class="main-content">
+            
+            
+            <nav class="nav-tabs">
+                <button class="tab-btn active" onclick="switchTab(event, 'home-panel')"> Home</button>
+                <button class="tab-btn" onclick="switchTab(event, 'bio-panel')"> Biodata</button>
+                <button class="tab-btn" onclick="switchTab(event, 'skills-panel')"> Skills</button>
+            </nav>
+
+            
+            <section id="home-panel" class="tab-panel active">
+                <h3 class="panel-title">Selamat Datang</h3>
+                <p class="intro-text">
+                    Saya senang membangun produk digital fungsional yang menggabungkan logika pemrograman bersih dengan estetika visual modern. Berfokus penuh pada optimasi performa dan pengalaman pengguna yang intuitif.
+                </p>
+                <div class="glass-card">
+                    <p style="font-style: italic; color: var(--accent-secondary); margin-bottom: 8px; font-weight: 600;">✨ Fokus Saat Ini:</p>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">Mengembangkan arsitektur aplikasi berbasis web yang scalable, mempelajari manajemen performa database tingkat lanjut, serta optimasi UI mikro-interaksi.</p>
+                </div>
+            </section>
+
+            
+            <section id="bio-panel" class="tab-panel">
+                <h3 class="panel-title">Riwayat Karir & Edukasi</h3>
+                <div class="timeline">
+                    <div class="timeline-card">
+                        <div class="time-period">2025 - Sekarang</div>
+                        <div class="job-title">Mahasiswa</div>
+                        <div class="company-name">Politeknik Pajajaran ICB</div>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="time-period">2027 - Masa Depan</div>
+                        <div class="job-title">Manager</div>
+                        <div class="company-name">PT.ALHAKIM INTERNASIONAL</div>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section id="skills-panel" class="tab-panel">
+                <h3 class="panel-title">Keahlian & Teknologi</h3>
+                <div class="skills-grid">
+                    <div class="glass-card">
+                        <div class="skill-category-title"> Core Development</div>
+                        <div class="tags-container">
+                            <span class="skill-tag">HTML5 / CSS3</span>
+                            <span class="skill-tag">JavaScript ES6</span>
+                            <span class="skill-tag">React.js</span>
+                            <span class="skill-tag">Tailwind CSS</span>
+                            <span class="skill-tag">Node.js</span>
+                        </div>
+                    </div>
+                    <div class="glass-card">
+                        <div class="skill-category-title"> UI/UX & Tools</div>
+                        <div class="tags-container">
+                            <span class="skill-tag">Figma UI Design</span>
+                            <span class="skill-tag">Git / GitHub</span>
+                            <span class="skill-tag">VS Code Professional</span>
+                            <span class="skill-tag">MySQL / Database</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+   
+    <script>
+        function switchTab(event, panelId) {
+            
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            
+            const panels = document.querySelectorAll('.tab-panel');
+            panels.forEach(panel => panel.classList.remove('active'));
+
+            
+            event.currentTarget.classList.add('active');
+            document.getElementById(panelId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
